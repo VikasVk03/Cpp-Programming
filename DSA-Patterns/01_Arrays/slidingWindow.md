@@ -624,7 +624,7 @@ The old `a` must leave before the new `a` can join.
 
 ## **7.3 C++ solution using last-seen index**
 
-```
+```cpp
 
 #include <iostream>
 #include <string>
@@ -670,7 +670,7 @@ int main() {
 
 Output:
 
-```
+```txt
 3
 ```
 
