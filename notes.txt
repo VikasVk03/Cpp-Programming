@@ -1,4 +1,7 @@
+** Task **
 
+1. learn Cpp basics from AscentCpp
+2. learn 2D array traversal
 
 
 to debug use Debug C++ (wsl)

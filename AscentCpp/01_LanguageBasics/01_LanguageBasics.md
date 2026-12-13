@@ -1,6 +1,6 @@
 # C++ Ascent Preparation
 
-```text
+```txt
 C++ Object Model is a framework that defines how objects are represented in memory and how features like inheritance and polymorphism are implemented using pointer adjustments and virtual tables. This model manages object lifetimes through mechanisms such as RAII and virtual destructors to ensure resource safety and exception handling within the field of systems programming. It serves as a foundation for compiler optimizations and the creation of stable binary interfaces for cross-language interoperability.
 ```
 
@@ -55,7 +55,7 @@ Also, a compiler can warn about suspicious code without rejecting it. A warning 
 
 Consider:
 
-```
+```cpp
 int x = 10;
 ```
 
@@ -84,7 +84,7 @@ Conceptual illustration, not a guarantee of physical memory layout.
 
 Now consider:
 
-```
+```cpp
 int x = 10;
 int y = x;
 y = 20;
@@ -106,7 +106,7 @@ Assignment copies a value here; it does not make `y` another name for `x`.
 
 Compare this with a reference:
 
-```
+```cpp
 int x = 10;
 int& r = x;
 
@@ -123,7 +123,7 @@ In the C++ object model, an object is a region of storage with properties such a
 
 For example:
 
-```
+```cpp
 int x = 10;          // Named object
 int* p = new int(20); // Dynamically allocated int object
 delete p;             // Ends that object's lifetime
@@ -141,7 +141,7 @@ Because C++ correctness often depends on whether an object exists, whether it is
 
 A type tells the language which operations and interpretations are valid for an object or expression.
 
-```
+```cpp
 int count = 5;
 double price = 5.0;
 char grade = 'A';
@@ -161,7 +161,7 @@ The type affects:
 
 For example:
 
-```
+```cpp
 int x = 5;
 double y = 2.0;
 
@@ -172,7 +172,7 @@ auto result = x / y;
 
 But:
 
-```
+```cpp
 int x = 5;
 int y = 2;
 
@@ -189,7 +189,7 @@ The lifetime is the period during which an object exists according to the C++ ob
 
 For an ordinary local variable:
 
-```
+```cpp
 void f() {
     int x = 10;
 } // x's lifetime ends here
@@ -199,7 +199,7 @@ The lifetime of `x` ends when execution leaves its scope, subject to the detaile
 
 A pointer does not automatically keep the pointed-to object alive:
 
-```
+```cpp
 int* p = nullptr;
 
 {
@@ -218,7 +218,7 @@ This distinction becomes critical when you work with containers, references, dyn
 
 A declaration introduces a name and tells the compiler something about it.
 
-```
+```cpp
 int age;
 ```
 
@@ -226,7 +226,7 @@ This declares `age` as an object of type `int`.
 
 Compare:
 
-```
+```cpp
 int age;             // Declaration and definition of an object
 int calculate();     // Declaration of a function
 extern int total;    // Declaration of an object defined elsewhere
@@ -238,7 +238,7 @@ These statements are not interchangeable.
 
 A declaration introduces a name and its properties. A definition provides the entity's definition; for an ordinary object, that means it defines the object itself.
 
-```
+```cpp
 extern int score;  // Declaration, not a definition
 int score = 100;   // Definition
 ```
@@ -247,7 +247,7 @@ A declaration allows the compiler to know about an entity without necessarily cr
 
 Functions follow a similar pattern:
 
-```
+```cpp
 int add(int, int); // Function declaration (prototype)
 
 int add(int a, int b) { // Function definition
@@ -257,7 +257,7 @@ int add(int a, int b) { // Function definition
 
 You can call a properly declared function before its definition appears in the source file.
 
-```
+```cpp
 int add(int, int);
 
 int main() {
@@ -288,7 +288,7 @@ Keywords are reserved words with special meaning in the language.
 
 Examples:
 
-```
+```cpp
 int
 if
 else
@@ -301,7 +301,7 @@ while
 
 You cannot use a keyword as an ordinary variable name:
 
-```
+```cpp
 int return = 10; // Compile-time error
 ```
 
@@ -311,7 +311,7 @@ The compiler expects `return` to have its language-defined meaning, not to ident
 
 An identifier is a name you create for something, such as an object, function, class, or namespace.
 
-```
+```cpp
 int totalMarks;
 double calculateAverage();
 class Student {};
@@ -319,7 +319,7 @@ class Student {};
 
 Names are case-sensitive:
 
-```
+```cpp
 int score = 10;
 int Score = 20;
 ```
@@ -328,13 +328,13 @@ int Score = 20;
 
 Good naming should communicate intent:
 
-```
+```cpp
 int numberOfOrders = 25;
 ```
 
 is generally clearer than:
 
-```
+```cpp
 int n = 25;
 ```
 
@@ -344,7 +344,7 @@ Short names such as `i`, `j`, and `n` are still useful in small loops and mathem
 
 A literal represents a value written directly in source code.
 
-```
+```cpp
 42           // Integer literal
 3.14         // Floating-point literal
 'A'          // Character literal
@@ -355,7 +355,7 @@ nullptr      // Null pointer literal
 
 Notice the difference between a character and a string:
 
-```
+```cpp
 char c = 'A';
 const char* s = "A";
 ```
@@ -364,7 +364,7 @@ const char* s = "A";
 
 Integer literal bases also matter:
 
-```
+```cpp
 int decimal = 42;
 int octal = 052;      // Octal: decimal 42
 int hexadecimal = 0x2A; // Hexadecimal: decimal 42
@@ -379,7 +379,7 @@ An expression is a piece of code that computes a value, designates an object, or
 
 Examples:
 
-```
+```cpp
 x + y
 x > 10
 x && y
@@ -392,7 +392,7 @@ Expressions have types and other properties, including value categories.
 
 Consider:
 
-```
+```cpp
 int x = 5;
 int y = x + 2;
 ```
@@ -401,7 +401,7 @@ int y = x + 2;
 
 Now:
 
-```
+```cpp
 int x = 5;
 x = 20;
 ```
@@ -410,7 +410,7 @@ The expression `x = 20` assigns a new value to the existing object.
 
 In C++, assignment is itself an expression. Its result is an lvalue referring to the left-hand operand. That is why this is legal:
 
-```
+```cpp
 int a, b;
 a = b = 10;
 ```
@@ -425,7 +425,7 @@ Initialization determines how an object obtains its initial state when its lifet
 
 Compare these declarations:
 
-```
+```cpp
 int a;
 int b{};
 int c = 10;
@@ -451,13 +451,13 @@ Let's examine why each matters.
 
 ### A. Default initialization
 
-```
+```cpp
 int x;
 ```
 
 For a local automatic `int`, this does not initialize its value.
 
-```
+```cpp
 int x;
 std::cout << x; // Undefined behavior in C++20
 ```
@@ -468,13 +468,13 @@ When is this useful? Default initialization can be appropriate when an object's 
 
 ### B. Value initialization
 
-```
+```cpp
 int x{};
 ```
 
 Now `x` is initialized to zero.
 
-```
+```cpp
 int count{};
 double average{};
 bool isReady{};
@@ -486,13 +486,13 @@ This is an excellent default habit for scalar objects when zero is an appropriat
 
 ### C. Copy initialization
 
-```
+```cpp
 int x = 10;
 ```
 
 Despite the `=`, this is initialization, not assignment to an already-existing object.
 
-```
+```cpp
 int x = 10; // Initialization
 x = 20;     // Assignment
 ```
@@ -501,7 +501,7 @@ The distinction becomes important for class types, explicit constructors, conver
 
 ### D. Direct initialization
 
-```
+```cpp
 int x(10);
 ```
 
@@ -509,7 +509,7 @@ This initializes `x` directly using the supplied argument.
 
 It becomes particularly useful with class objects:
 
-```
+```cpp
 std::string name("Vikas");
 ```
 
@@ -517,14 +517,14 @@ However, the same parentheses can be misleading in certain declarations, which w
 
 ### E. List initialization
 
-```
+```cpp
 int x{10};
 int y = {10};
 ```
 
 List initialization is particularly useful because it rejects many narrowing conversions.
 
-```
+```cpp
 int a{3.5}; // Ill-formed: narrowing conversion
 ```
 
@@ -532,7 +532,7 @@ The compiler must diagnose this invalid initialization.
 
 Compare:
 
-```
+```cpp
 int a = 3.5; // Compiles, normally warns; a becomes 3
 ```
 
@@ -546,7 +546,7 @@ Braces are not universally interchangeable with parentheses, particularly for cl
 
 These terms are related but not identical.
 
-```
+```cpp
 int x{};
 ```
 
@@ -556,7 +556,7 @@ For class types, value initialization can involve zero-initialization followed b
 
 Also, objects with static storage duration are zero-initialized before subsequent initialization:
 
-```
+```cpp
 int globalCount;
 
 int main() {
@@ -566,7 +566,7 @@ int main() {
 
 Contrast this with an uninitialized local `int`.
 
-```
+```cpp
 int main() {
     int localCount;
     // Reading localCount before it is initialized is not valid.
@@ -579,7 +579,7 @@ Never generalize the rule for global objects to ordinary local variables.
 
 Scalar types make initialization easy to demonstrate, but class types reveal why the distinction matters.
 
-```
+```cpp
 struct User {
     int age;
 };
@@ -591,7 +591,7 @@ User u{};
 
 But:
 
-```
+```cpp
 struct User {
     int age;
     User() {} // User-provided default constructor
@@ -604,7 +604,7 @@ Here `u.age` is not automatically zero merely because braces were used. The user
 
 A safer definition is:
 
-```
+```cpp
 struct User {
     int age{};
 };
@@ -628,7 +628,7 @@ One small correction to keep in mind: the code is C++, not Swift. Also, the exac
 
 Consider this structure:
 
-```
+```cpp
 struct User {
     int age;
 };
@@ -638,7 +638,7 @@ A `struct` defines a type. It describes what its objects contain, but it doesn't
 
 When you write:
 
-```
+```cpp
 User u;
 ```
 
@@ -658,7 +658,7 @@ The important distinction is that creating storage for a member and giving that 
 
 For example, a normal local variable:
 
-```
+```cpp
 int age;
 ```
 
@@ -666,7 +666,7 @@ does not automatically become zero. In ordinary circumstances, its value is inde
 
 But:
 
-```
+```cpp
 int age{};
 ```
 
@@ -678,7 +678,7 @@ The same basic issue arises with class objects, except classes have constructors
 
 Compare these three declarations:
 
-```
+```cpp
 int a;
 int b{};
 int c = 10;
@@ -698,7 +698,7 @@ That is where constructors become important.
 
 # 3. Case A — No constructor, empty braces
 
-```
+```cpp
 struct User {
     int age;
 };
@@ -708,7 +708,7 @@ User u{};
 
 The result is:
 
-```
+```cpp
 u.age == 0
 ```
 
@@ -734,7 +734,7 @@ The omitted member is initialized from an empty initializer list, which gives th
 
 You can verify the result:
 
-```
+```cpp
 #include <iostream>
 using namespace std;
 
@@ -755,7 +755,7 @@ Important: The zero does not come from a constructor. It comes from the aggregat
 
 Now change the definition:
 
-```
+```cpp
 struct User {
     int age;
 
@@ -773,7 +773,7 @@ Why did adding an apparently useless constructor change the result?
 
 A constructor is a special member function that runs when an object is initialized.
 
-```
+```cpp
 User() {}
 ```
 
@@ -787,7 +787,7 @@ But an empty constructor body does not mean that C++ automatically initializes e
 
 Consider:
 
-```
+```cpp
 struct User {
     int age;
 
@@ -807,7 +807,7 @@ So the constructor effectively leaves `age` without an initialized value.
 
 This is the most important part.
 
-```
+```cpp
 User u{};
 ```
 
@@ -817,7 +817,7 @@ When the selected default constructor is not user-provided, value-initialization
 
 However, your constructor is user-provided:
 
-```
+```cpp
 User() {}
 ```
 
@@ -840,7 +840,7 @@ One technical detail: `User() {}` is specifically a user-provided default constr
 
 Now consider this version:
 
-```
+```cpp
 struct User {
     int age{};
 };
@@ -854,7 +854,7 @@ It tells C++:
 
 Let's test it:
 
-```
+```cpp
 User u;
 ```
 
@@ -862,19 +862,19 @@ Even though there are no braces after `u`, the member's default initializer is a
 
 For the integer member:
 
-```
+```cpp
 age{}  // initializes age to 0
 ```
 
 The result is:
 
-```
+```cpp
 u.age == 0
 ```
 
 And it remains safe if you later add an empty constructor:
 
-```
+```cpp
 struct User {
     int age{};
 
@@ -908,7 +908,7 @@ C++ initializes the base classes and members before executing the constructor bo
 
 You can also use a constructor's member initializer list:
 
-```
+```cpp
 struct User {
     int age;
 
@@ -924,14 +924,14 @@ This is another correct solution.
 
 Compare the two approaches:
 
-```
+```cpp
 // Approach 1: Default member initializer
 struct User {
     int age{};
 };
 ```
 
-```
+```cpp
 // Approach 2: Constructor initializer list
 struct User {
     int age;
@@ -944,7 +944,7 @@ The first approach is often convenient when a member should have the same defaul
 
 For example:
 
-```
+```cpp
 struct User {
     int age{};
 
@@ -956,7 +956,7 @@ struct User {
 
 Usage:
 
-```
+```cpp
 User first;      // age = 0
 User second{};   // age = 0
 User third(25);  // age = 25
@@ -990,7 +990,7 @@ One more nuance: an uninitialized `int` has an indeterminate value in these exam
 
 Question: What is the guaranteed value of `age` here?
 
-```
+```cpp
 struct User {
     int age{18};
 
@@ -1021,7 +1021,7 @@ The main principle to remember: `{}` does not universally mean “set every memb
 
 An aggregate is a class or array type that meets the language's aggregate requirements. Aggregates can be initialized using their elements.
 
-```
+```cpp
 struct Point {
     int x;
     int y;
@@ -1037,7 +1037,7 @@ Here:
 
 If you supply fewer elements:
 
-```
+```cpp
 Point p{10};
 ```
 
@@ -1051,7 +1051,7 @@ Aggregate eligibility has specific rules concerning constructors, base classes, 
 
 Designated initializers let you identify aggregate members by name.
 
-```
+```cpp
 struct Point {
     int x;
     int y;
@@ -1069,7 +1069,7 @@ This produces the same member values as `Point p{10, 20};`, but the names make t
 
 Consider a configuration object with many members:
 
-```
+```cpp
 struct ServerConfig {
     int port;
     int timeout;
@@ -1089,7 +1089,7 @@ Named members can reduce mistakes caused by remembering the order of several val
 
 C++20 designated initializers are not equivalent to Python-style keyword arguments.
 
-```
+```cpp
 Point p{
     .y = 20,
     .x = 10
@@ -1116,7 +1116,7 @@ This is a classic C++ trap.
 
 Consider:
 
-```
+```cpp
 struct Widget {};
 
 Widget w();
@@ -1132,13 +1132,13 @@ Why? Because C++ grammar permits function declarations in this form, and the com
 
 To create an object, write:
 
-```
+```cpp
 Widget w{};
 ```
 
 or:
 
-```
+```cpp
 Widget w;
 ```
 
@@ -1146,7 +1146,7 @@ Both declare an object, although their initialization semantics differ for some 
 
 Another example:
 
-```
+```cpp
 int x(int());
 ```
 
@@ -1188,7 +1188,7 @@ Also learn `signed`, `unsigned`, `short`, `long`, and the distinction between `c
 
 ## 8.2 Integer division
 
-```
+```cpp
 int a = 7;
 int b = 2;
 
@@ -1199,7 +1199,7 @@ When both operands are integers, integer division discards the fractional part, 
 
 For a floating-point result:
 
-```
+```cpp
 double result = static_cast<double>(a) / b;
 ```
 
@@ -1211,7 +1211,7 @@ This is particularly important in competitive programming when calculating avera
 
 C++ often converts values automatically.
 
-```
+```cpp
 double x = 5;
 ```
 
@@ -1219,13 +1219,13 @@ The integer `5` is converted to `double`.
 
 But the reverse direction can lose information:
 
-```
+```cpp
 int x = 5.9; // x becomes 5
 ```
 
 Braces catch this kind of narrowing:
 
-```
+```cpp
 int x{5.9}; // Compile-time error
 ```
 
@@ -1233,7 +1233,7 @@ Conversions also matter for comparisons, overload resolution, function arguments
 
 For example:
 
-```
+```cpp
 int x = -1;
 unsigned int y = 1;
 
@@ -1246,7 +1246,7 @@ This is a dangerous source of bugs in loops, indexing, and size calculations. Le
 
 ## 8.4 Signed overflow vs unsigned arithmetic
 
-```
+```cpp
 int x = INT_MAX;
 ++x;
 ```
@@ -1255,7 +1255,7 @@ If `INT_MAX` is the maximum representable `int`, this signed increment causes un
 
 Unsigned arithmetic follows different rules:
 
-```
+```cpp
 unsigned int x = UINT_MAX;
 ++x;
 ```
@@ -1281,7 +1281,7 @@ However, defined unsigned wraparound is not automatically correct logic. It can 
 
 Some symbols have multiple meanings depending on context.
 
-```
+```cpp
 int x = 10;
 int* p = &x;
 ```
@@ -1290,7 +1290,7 @@ Here `&x` obtains the address of `x`, while `*p` accesses the object pointed to 
 
 In a different context:
 
-```
+```cpp
 int a = 6;
 int b = 3;
 
@@ -1309,7 +1309,7 @@ C++ does not promise that every subexpression executes from left to right.
 
 Consider:
 
-```
+```cpp
 int f();
 int g();
 
@@ -1326,7 +1326,7 @@ The language uses sequencing rules to specify relationships between evaluations.
 
 For example:
 
-```
+```cpp
 int x = 5;
 int y = x + 1;
 ```
@@ -1335,7 +1335,7 @@ The initialization of `x` occurs before the subsequent statement reads it.
 
 Short-circuit logical operators have specific sequencing behavior:
 
-```
+```cpp
 int x = 0;
 
 if (x != 0 && 10 / x > 1) {
@@ -1347,7 +1347,7 @@ The right operand of `&&` is not evaluated if the left operand is false. Therefo
 
 Similarly:
 
-```
+```cpp
 int x = 0;
 
 if (x == 0 || 10 / x > 1) {
@@ -1361,7 +1361,7 @@ This behavior is guaranteed and often useful for safe condition checks.
 
 ## 9.2 A classic undefined-behavior trap
 
-```
+```cpp
 int i = 0;
 int result = i++ + i++;
 ```
@@ -1372,7 +1372,7 @@ Do not try to predict a particular numeric result. The standard does not require
 
 Write separate statements instead:
 
-```
+```cpp
 int i = 0;
 
 int first = i++;
@@ -1392,7 +1392,7 @@ Now the order is clear:
 
 ### Uninitialized reads
 
-```
+```cpp
 int x;
 int y = x; // UB in C++20
 ```
@@ -1401,7 +1401,7 @@ Initialize the object before reading it.
 
 ### Out-of-bounds array access
 
-```
+```cpp
 int a[3]{};
 a[3] = 10; // UB
 ```
@@ -1410,7 +1410,7 @@ Valid indices are 0, 1, and 2.
 
 ### Dereferencing a null pointer
 
-```
+```cpp
 int* p = nullptr;
 *p = 5; // UB
 ```
@@ -1419,7 +1419,7 @@ Check that the pointer refers to a valid object before dereferencing it.
 
 ### Use after lifetime ends
 
-```
+```cpp
 int* p = nullptr;
 {
     int x = 10;
@@ -1432,7 +1432,7 @@ A pointer does not extend an object's lifetime.
 
 ### Division by zero
 
-```
+```cpp
 int x = 10 / 0; // UB if evaluated
 ```
 
@@ -1446,7 +1446,7 @@ Compilers optimize based on the assumption that a well-formed executing program 
 
 For example:
 
-```
+```cpp
 int f(int x) {
     return x + 1 > x;
 }
@@ -1468,7 +1468,7 @@ Useful development tools include:
 
 For example, with GCC or Clang:
 
-```
+```cpp
 g++ -std=c++20 -Wall -Wextra -Wpedantic \
     -fsanitize=address,undefined -g main.cpp -o main
 ```
@@ -1479,7 +1479,7 @@ These tools can find many problems, but they do not prove that a program is free
 
 A pointer is an object that can hold a pointer value designating another object or function, or represent a null pointer.
 
-```
+```cpp
 int x = 42;
 int* p = &x;
 ```
@@ -1507,7 +1507,7 @@ An object of type `int`
 
 ## 10.1 Reading and writing through pointers
 
-```
+```cpp
 int x = 42;
 int* p = &x;
 
@@ -1522,13 +1522,13 @@ The expression `*p` accesses `x`, not a separate integer object.
 
 ## 10.2 Null pointers
 
-```
+```cpp
 int* p = nullptr;
 ```
 
 This initializes the pointer to the null pointer value. It does not point to an ordinary object.
 
-```
+```cpp
 if (p != nullptr) {
     std::cout << *p;
 }
@@ -1542,7 +1542,7 @@ Remember, however, that a non-null pointer is not automatically valid. It could 
 
 Pointers to elements of an array support arithmetic within the array and one position past its end.
 
-```
+```cpp
 int a[3]{10, 20, 30};
 
 int* p = a;
@@ -1555,7 +1555,7 @@ The expression `p + 1` advances by one element of the pointed-to type, not neces
 
 A pointer one past the end is useful for iteration boundaries:
 
-```
+```cpp
 int* begin = a;
 int* end = a + 3;
 
@@ -1568,7 +1568,7 @@ However, `end` must not be dereferenced. Pointer arithmetic beyond the permitted
 
 ## 10.4 Pointer to pointer
 
-```
+```cpp
 int x = 10;
 int* p = &x;
 int** pp = &p;
@@ -1576,7 +1576,7 @@ int** pp = &p;
 
 `pp` points to the pointer object `p`.
 
-```
+```cpp
 **pp = 50;
 ```
 
@@ -1588,7 +1588,7 @@ Pointer-to-pointer types appear in APIs that need to modify a pointer, dynamic d
 
 A raw pointer does not inherently own the object it points to.
 
-```
+```cpp
 int x = 10;
 int* p = &x;
 ```
@@ -1597,7 +1597,7 @@ Here `p` merely observes or accesses `x`; it must not be used to delete `x`.
 
 Compare:
 
-```
+```cpp
 int* p = new int(10);
 delete p;
 p = nullptr;
@@ -1609,14 +1609,14 @@ Modern C++ often prefers automatic lifetime management and standard containers. 
 
 # 11. References: another way to refer to an object
 
-```
+```cpp
 int x = 10;
 int& r = x;
 ```
 
 `r` is an lvalue reference to `x`.
 
-```
+```cpp
 r = 20;
 ```
 
@@ -1624,7 +1624,7 @@ This assigns `20` to `x`.
 
 A reference must be initialized to refer to an appropriate object or function. You cannot declare an ordinary lvalue reference and leave it unbound.
 
-```
+```cpp
 int& r; // Compile-time error
 ```
 
@@ -1641,7 +1641,7 @@ int& r; // Compile-time error
 
 For example:
 
-```
+```cpp
 int a = 10;
 int b = 20;
 
@@ -1656,7 +1656,7 @@ A subtle but important point: `r = b` does not reseat `r`. After this statement,
 
 ## 11.2 Reference lifetime hazards
 
-```
+```cpp
 int* badPointer() {
     int x = 10;
     return &x;
@@ -1667,7 +1667,7 @@ This returns a pointer to a local object whose lifetime ends when the function r
 
 Similarly:
 
-```
+```cpp
 int& badReference() {
     int x = 10;
     return x;
@@ -1684,13 +1684,13 @@ There are special lifetime-extension rules for certain temporary objects bound d
 
 `const` expresses that an object or access path is const-qualified. It is useful for preventing accidental modification and documenting interfaces.
 
-```
+```cpp
 const int limit = 100;
 ```
 
 You cannot assign a new value to `limit`:
 
-```
+```cpp
 limit = 200; // Compile-time error
 ```
 
@@ -1698,19 +1698,19 @@ But the location of `const` in pointer declarations matters enormously.
 
 ## 12.1 The four declarations to master
 
-```
+```cpp
 const int* p;
 ```
 
 `p` is a pointer to a const-qualified `int`. You cannot modify the integer through `p`, but you can make `p` point somewhere else.
 
-```
+```cpp
 int* const p = &x;
 ```
 
 `p` is a const pointer to an `int`. You can modify the pointed-to integer through `p`, but you cannot reseat `p`.
 
-```
+```cpp
 const int* const p = &x;
 ```
 
@@ -1720,7 +1720,7 @@ The first form, `const int* p`, is equivalent to `int const* p`.
 
 ## 12.2 A complete example
 
-```
+```cpp
 int x = 10;
 int y = 20;
 
@@ -1734,7 +1734,7 @@ p = &y;          // Allowed
 
 Now:
 
-```
+```cpp
 int* const q = &x;
 
 *q = 30; // Allowed
@@ -1743,7 +1743,7 @@ int* const q = &x;
 
 And:
 
-```
+```cpp
 const int* const r = &x;
 
 //*r = 30; // Error
@@ -1756,7 +1756,7 @@ The pointer and the pointed-to object are separate things. `const` may restrict 
 
 Consider:
 
-```
+```cpp
 void printName(const std::string& name) {
     std::cout << name;
 }
@@ -1768,7 +1768,7 @@ It is particularly useful for large objects.
 
 But passing by reference is not always better.
 
-```
+```cpp
 void printNumber(int x);
 ```
 
@@ -1784,7 +1784,7 @@ One subtlety: `const` does not make an object immutable through every possible a
 
 `auto` tells the compiler to deduce a type from an initializer.
 
-```
+```cpp
 auto x = 10;    // int
 auto y = 3.14;  // double
 auto flag = true; // bool
@@ -1794,7 +1794,7 @@ The type is determined at compile time. This is not JavaScript-style dynamic typ
 
 ## 13.1 Plain `auto` drops top-level cv-qualification
 
-```
+```cpp
 const int original = 10;
 
 auto x = original;
@@ -1806,7 +1806,7 @@ The deduced value is copied into a new object.
 
 To preserve constness in the declared object:
 
-```
+```cpp
 const auto x = original;
 ```
 
@@ -1814,7 +1814,7 @@ Now `x` is const-qualified.
 
 ## 13.2 `auto&` creates a reference
 
-```
+```cpp
 int original = 10;
 
 auto& x = original;
@@ -1827,7 +1827,7 @@ No separate `int` is created for `x`.
 
 ## 13.3 `const auto&`
 
-```
+```cpp
 const std::string name = "Vikas";
 
 const auto& alias = name;
@@ -1841,7 +1841,7 @@ This pattern is useful when reading large objects without copying them.
 
 This form is more advanced.
 
-```
+```cpp
 int x = 10;
 
 auto&& a = x;
@@ -1851,7 +1851,7 @@ Here `a` is an lvalue reference to `int`.
 
 But:
 
-```
+```cpp
 int x = 10;
 
 auto&& a = 20;
@@ -1865,7 +1865,7 @@ When `auto&&` is used with type deduction, reference collapsing rules determine 
 
 Good uses:
 
-```
+```cpp
 auto count = 10;
 auto it = container.begin();
 ```
@@ -1876,7 +1876,7 @@ Avoid using it when the type is important for understanding the calculation and 
 
 Also remember that:
 
-```
+```cpp
 auto a = 1, b = 2.0;
 ```
 
@@ -1886,7 +1886,7 @@ is ill-formed because a single declaration using `auto` requires consistent dedu
 
 An enumeration represents a set of named constants.
 
-```
+```cpp
 enum class Direction {
     North,
     South,
@@ -1897,7 +1897,7 @@ enum class Direction {
 
 Now you can write:
 
-```
+```cpp
 Direction d = Direction::North;
 ```
 
@@ -1907,7 +1907,7 @@ This is clearer than storing arbitrary integers and remembering what each intege
 
 A traditional unscoped enum:
 
-```
+```cpp
 enum Color {
     Red,
     Green,
@@ -1919,7 +1919,7 @@ introduces enumerator names into the surrounding scope, and its values can impli
 
 A scoped enumeration:
 
-```
+```cpp
 enum class Color {
     Red,
     Green,
@@ -1929,7 +1929,7 @@ enum class Color {
 
 uses qualified names:
 
-```
+```cpp
 Color c = Color::Red;
 ```
 
@@ -1937,7 +1937,7 @@ It does not implicitly convert to an integer.
 
 If you need an integer representation, you can explicitly convert it:
 
-```
+```cpp
 int value = static_cast<int>(Color::Red);
 ```
 
@@ -1959,13 +1959,13 @@ Do not use an enum merely to replace arbitrary numbers when the domain is genuin
 
 An array contains a fixed number of elements of the same type.
 
-```
+```cpp
 int a[5]{10, 20, 30, 40, 50};
 ```
 
 The elements are indexed from zero:
 
-```
+```cpp
 a[0] // 10
 a[1] // 20
 a[4] // 50
@@ -1973,7 +1973,7 @@ a[4] // 50
 
 The valid index range is `0` through `4`.
 
-```
+```cpp
 a[5] = 60; // Undefined behavior
 ```
 
@@ -1981,7 +1981,7 @@ Built-in array indexing does not automatically check bounds.
 
 ## 15.1 C-style arrays
 
-```
+```cpp
 int a[5]{};
 ```
 
@@ -1989,7 +1989,7 @@ This is a built-in array of five integers. The elements are contiguous and zero-
 
 For an array with a known bound, you can obtain its element count:
 
-```
+```cpp
 int a[5]{};
 
 std::size_t n = sizeof(a) / sizeof(a[0]);
@@ -1999,7 +1999,7 @@ This works here because `a` is an actual array. But the technique fails when the
 
 For example:
 
-```
+```cpp
 void f(int a[]) {
     // The parameter is actually adjusted to int*.
     // sizeof(a) is the size of a pointer, not the array.
@@ -2010,7 +2010,7 @@ This is why passing the size separately, or using a suitable standard container,
 
 ## 15.2 `std::array`
 
-```
+```cpp
 #include <array>
 
 std::array<int, 5> a{10, 20, 30, 40, 50};
@@ -2018,13 +2018,13 @@ std::array<int, 5> a{10, 20, 30, 40, 50};
 
 `std::array` is a fixed-size standard container. Its size is part of its type, and it provides member functions such as `size()`, `begin()`, and `end()`.
 
-```
+```cpp
 std::cout << a.size(); // 5
 ```
 
 It can be copied and assigned as a whole:
 
-```
+```cpp
 std::array<int, 3> a{1, 2, 3};
 std::array<int, 3> b = a;
 ```
@@ -2033,7 +2033,7 @@ Afterward, `b` contains its own three elements with the copied values.
 
 For bounds-checked access:
 
-```
+```cpp
 std::cout << a.at(0);
 ```
 
@@ -2041,7 +2041,7 @@ std::cout << a.at(0);
 
 ## 15.3 `std::vector`
 
-```
+```cpp
 #include <vector>
 
 std::vector<int> values{10, 20, 30};
@@ -2055,7 +2055,7 @@ Its elements are stored contiguously, but adding elements may reallocate the sto
 
 This is a critical distinction:
 
-```
+```cpp
 std::vector<int> v{10, 20, 30};
 
 int* p = &v[0];
@@ -2084,7 +2084,7 @@ For low-level systems programming, understanding built-in arrays, pointer decay,
 
 Study this program carefully. It combines declarations, initialization, types, references, pointers, `const`, `auto`, enums, and arrays.
 
-```
+```cpp
 
 #include <array>
 #include <iostream>
@@ -2128,7 +2128,7 @@ int main() {
 
 Expected output:
 
-```
+```cpp
 x: 30
 y: 10
 value: 10

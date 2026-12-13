@@ -94,7 +94,7 @@ Create two files in a directory.
 
 `math.hpp`
 
-```
+```cpp
 #pragma once
 
 int add(int a, int b);
@@ -102,7 +102,7 @@ int add(int a, int b);
 
 `math.cpp`
 
-```
+```cpp
 #include "math.hpp"
 
 int add(int a, int b) {
@@ -112,7 +112,7 @@ int add(int a, int b) {
 
 `main.cpp`
 
-```
+```cpp
 #include <iostream>
 #include "math.hpp"
 
@@ -128,7 +128,7 @@ The declaration `int add(int a, int b);` tells the compiler the function's name,
 
 Using GCC or Clang on Linux:
 
-```
+```sh
 g++ -std=c++20 -Wall -Wextra -Wpedantic \
     -c main.cpp -o main.o
 
@@ -142,19 +142,19 @@ You now have two object files. They contain compiled code and metadata, includin
 
 ### Link the object files
 
-```
+```sh
 g++ main.o math.o -o app
 ```
 
 Run the result:
 
-```
+```sh
 ./app
 ```
 
 Expected output:
 
-```
+```sh
 30
 ```
 
@@ -166,7 +166,7 @@ A symbol is a name associated with an entity that compiled code needs to refer t
 
 In our example:
 
-```
+```cpp
 int add(int a, int b);
 ```
 
@@ -198,13 +198,13 @@ The compiler and linker do not need to see source code in precisely the same way
 
 Change the declaration in `math.hpp` to:
 
-```
+```cpp
 int add(int a, int b);
 ```
 
 Then change the call in `main.cpp` to:
 
-```
+```cpp
 std::cout << add(10, 20.5) << '\n';
 ```
 
@@ -212,7 +212,7 @@ This particular call is legal C++: `20.5` is converted to `int`, potentially wit
 
 Instead, make a genuinely invalid call:
 
-```
+```cpp
 std::cout << add(10, "hello") << '\n';
 ```
 
@@ -226,14 +226,14 @@ Fix: pass an integer or change the function interface appropriately.
 
 Now compile `main.cpp` and try linking without `math.o`:
 
-```
+```sh
 g++ -std=c++20 -c main.cpp -o main.o
 g++ main.o -o app
 ```
 
 You may see an error similar to:
 
-```
+```sh
 undefined reference to `add(int, int)'
 ```
 
@@ -247,7 +247,7 @@ What happened?
 
 Fix:
 
-```
+```sh
 g++ main.o math.o -o app
 ```
 
@@ -255,7 +255,7 @@ g++ main.o math.o -o app
 
 Suppose the program compiles and links successfully but dereferences a null pointer:
 
-```
+```sh
 int* p = nullptr;
 std::cout << *p << '\n';
 ```
@@ -284,7 +284,7 @@ A warning tells you that code may be suspicious, risky, nonportable or inconsist
 
 For example:
 
-```
+```cpp
 int main() {
     int count = 10;
     if (count = 5) {
@@ -302,7 +302,7 @@ Some compilers warn that an assignment is used as a condition.
 
 The correct expression, if you intended comparison, is:
 
-```
+```cpp
 if (count == 5) {
     return 1;
 }
@@ -328,7 +328,7 @@ Availability and coverage depend on the compiler, operating system, build config
 
 ## C. A real memory bug
 
-```
+```cpp
 #include <iostream>
 
 int main() {
@@ -346,7 +346,7 @@ The compiler might accept this code without a warning. Without runtime checking,
 
 The correct version is:
 
-```
+```cpp
 #include <iostream>
 
 int main() {
@@ -362,7 +362,7 @@ For dynamic-size collections, prefer a container such as `std::vector` when it f
 
 On GCC or Clang, for supported platforms:
 
-```
+```sh
 g++ -std=c++20 -Wall -Wextra -Wpedantic \
     -Wconversion -Wshadow \
     -g -O1 \
@@ -373,7 +373,7 @@ g++ -std=c++20 -Wall -Wextra -Wpedantic \
 
 Then execute:
 
-```
+```sh
 ./app
 ```
 
@@ -423,7 +423,7 @@ Once a program executes UB, you cannot rely on the language to give that operati
 
 Consider:
 
-```
+```cpp
 #include <iostream>
 #include <limits>
 
@@ -445,7 +445,7 @@ A compiler can optimize under the assumption that defined executions do not perf
 
 For example:
 
-```
+```cpp
 bool isGreater(int x) {
     return x + 1 > x;
 }
@@ -459,7 +459,7 @@ This does not mean the compiler is randomly broken. It means the source program 
 
 Choose a representation and policy appropriate to your problem:
 
-```
+```cpp
 #include <limits>
 
 bool canIncrement(int x) {
@@ -469,7 +469,7 @@ bool canIncrement(int x) {
 
 Check the limit before adding:
 
-```
+```cpp
 if (canIncrement(x)) {
     ++x;
 }
@@ -479,7 +479,7 @@ If your mathematical range exceeds `int`, use an appropriate wider type, checked
 
 ## C. Out-of-bounds access
 
-```
+```cpp
 int values[3] = {10, 20, 30};
 int x = values[10];
 ```
@@ -494,7 +494,7 @@ The language's object and array bounds matter—not just whether the CPU can rea
 
 ## D. Invalid pointer access
 
-```
+```cpp
 int* p = nullptr;
 *p = 42;
 ```
@@ -503,7 +503,7 @@ The pointer does not designate a valid object to modify. Dereferencing it is und
 
 A different pointer bug is use-after-free:
 
-```
+```cpp
 int* p = new int(42);
 
 delete p;
@@ -515,7 +515,7 @@ int value = *p;  // Undefined behavior
 
 Prefer automatic storage or standard-library ownership types when possible:
 
-```
+```cpp
 #include <memory>
 
 int main() {
@@ -546,7 +546,7 @@ The compiler may remove unnecessary computations, inline functions, simplify exp
 
 For example:
 
-```
+```cpp
 int calculate() {
     int x = 10;
     int y = 20;
@@ -580,7 +580,7 @@ Do not assume `-O3` is always faster than `-O2`. Larger code, instruction-cache 
 
 Consider:
 
-```
+```cpp
 int square(int x) {
     int result = x * x;
     return result;
@@ -593,7 +593,7 @@ At `-O2`, the compiler may calculate the result directly and return it without e
 
 A debugger might display:
 
-```
+```sh
 <optimized out>
 ```
 
@@ -610,13 +610,13 @@ These options solve different problems:
 
 You can use both:
 
-```
+```sh
 g++ -std=c++20 -O0 -g main.cpp -o app
 ```
 
 You can also use `-g` with optimization:
 
-```
+```sh
 g++ -std=c++20 -O2 -g main.cpp -o app
 ```
 
@@ -669,13 +669,13 @@ Suppose you have compiled `math.cpp` to `math.o`.
 
 On Linux, create a static library:
 
-```
+```sh
 ar rcs libmath.a math.o
 ```
 
 Then link your program:
 
-```
+```sh
 g++ main.o -L. -lmath -o app
 ```
 
@@ -703,13 +703,13 @@ Static libraries are archives of object files. The linker generally extracts the
 
 On Linux, build a shared library:
 
-```
+```sh
 g++ -std=c++20 -fPIC -shared math.cpp -o libmath.so
 ```
 
 Then link the executable against it:
 
-```
+```sh
 g++ main.o -L. -lmath -o app
 ```
 
@@ -717,7 +717,7 @@ If the loader cannot find `libmath.so` when you launch the program, the program 
 
 For a simple local demonstration, you can run:
 
-```
+```sh
 LD_LIBRARY_PATH=. ./app
 ```
 
@@ -787,7 +787,7 @@ Make is a build tool that evaluates rules and dependencies. A traditional Makefi
 
 Example:
 
-```
+```sh
 CXX = g++
 CXXFLAGS = -std=c++20 -Wall -Wextra -Wpedantic
 
@@ -832,7 +832,7 @@ A minimal example:
 
 `CMakeLists.txt`
 
-```
+```cmake
 cmake_minimum_required(VERSION 3.20)
 
 project(MathDemo LANGUAGES CXX)
@@ -852,7 +852,7 @@ target_link_libraries(app PRIVATE math_core)
 
 Build it using commands run from the project directory:
 
-```
+```sh
 cmake -S . -B build
 cmake --build build
 ```
@@ -867,7 +867,7 @@ For QuantPulse, you have a C++ core, tests, benchmarks and an executable. CMake 
 
 For example, the conceptual structure could be:
 
-```
+```txt
 cpp-engine/
 ├── CMakeLists.txt
 ├── include/
@@ -976,7 +976,7 @@ For GCC and Clang, `-march` controls the target processor architecture features 
 
 Example:
 
-```
+```sh
 g++ -std=c++20 -O2 -march=native main.cpp -o app
 ```
 
@@ -994,7 +994,7 @@ Avoid it when: distributing one executable to unknown machines, especially when 
 
 For example:
 
-```
+```sh
 g++ -std=c++20 -O2 -march=x86-64 \
     -mtune=native main.cpp -o app
 ```
